@@ -133,15 +133,19 @@ function PurchasePoints() {
       </h2>
 
       <p>
-        選擇方案後匯款，填寫帳號末 5 碼，由管理者人工確認後加點。
+        選擇方案後，請先聯繫客服取得匯款資訊，匯款後填寫帳號末 5 碼，由管理者人工確認後加點。
       </p>
 
       <p>
-        🏦 銀行代號：013
-        <br />
-        帳戶：205506214859
-        <br />
-        戶名：陳緯宸
+        🏦 匯款資訊請聯繫客服取得：
+        <a
+          href="https://lin.ee/SlY91EL"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          官方 LINE 客服
+        </a>
+        ，取得匯款資訊後再匯款，並填寫帳號末 5 碼送出申請。
       </p>
 
       <form onSubmit={handleSubmit}>
