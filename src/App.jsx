@@ -26,6 +26,8 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [showAuth, setShowAuth] = useState(false);
 const [authMode, setAuthMode] = useState("login");
+  const [searchFilter, setSearchFilter] = useState({ city: "", service: "" });
+  const [searchResetKey, setSearchResetKey] = useState(0);
 
   useEffect(() => {
     getSession();
@@ -107,6 +109,23 @@ const [authMode, setAuthMode] = useState("login");
   }, 100);
 }
 
+  function handleSearch(filter) {
+    setSearchFilter(filter);
+    if (filter.city || filter.service) {
+      setTimeout(() => {
+        document.getElementById("agent-list")?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }, 100);
+    }
+  }
+
+  function clearSearchFilter() {
+    setSearchFilter({ city: "", service: "" });
+    setSearchResetKey((key) => key + 1);
+  }
+
   const canViewAgentDashboard =
     profile?.role === "agent" || profile?.role === "admin";
 
@@ -186,9 +205,9 @@ const [authMode, setAuthMode] = useState("login");
 {!loading && session && profile?.role === "agent" && (
   <PurchasePoints />
 )}
-        <SearchBox />
+        <SearchBox key={searchResetKey} onSearch={handleSearch} />
 
-        <AgentCard />
+        <AgentCard filter={searchFilter} onClearFilter={clearSearchFilter} />
 
         <DemandForm />
 
@@ -199,50 +218,6 @@ const [authMode, setAuthMode] = useState("login");
   (profile?.role === "client" || profile?.role === "agent") && (
     <MyChats role={profile.role} />
   )}
-
-        
-
-        <section>
-          <h2>
-            ⭐ 推薦地政士
-          </h2>
-
-          <div>
-            <h3>
-              王○○地政士
-            </h3>
-
-            <p>
-              📍 桃園市
-            </p>
-
-            <p>
-              ⭐⭐⭐⭐⭐
-            </p>
-
-            <p>
-              專長：買賣、繼承、節稅
-            </p>
-          </div>
-
-          <div>
-            <h3>
-              陳○○地政士
-            </h3>
-
-            <p>
-              📍 新北市
-            </p>
-
-            <p>
-              ⭐⭐⭐⭐⭐
-            </p>
-
-            <p>
-              專長：土地、農地規劃
-            </p>
-          </div>
-        </section>
 
         
       </main>
