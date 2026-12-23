@@ -182,7 +182,7 @@ const [authMode, setAuthMode] = useState("login");
         {!loading && session && (
           <section className="account-status">
             <h2>
-              👋 歡迎回來，{profile?.name || "地政媒合通使用者"}
+              歡迎回來，{profile?.name || "地政媒合通使用者"}
             </h2>
 
             <p>
@@ -191,7 +191,7 @@ const [authMode, setAuthMode] = useState("login");
 
             {profile?.role === "agent" && (
   <p>
-    💎 可用媒合點數：{profile?.points || 0} 點
+    可用媒合點數：{profile?.points || 0} 點
   </p>
 )}
 

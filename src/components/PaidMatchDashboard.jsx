@@ -196,15 +196,15 @@ function PaidMatchDashboard() {
           return (
             <div className="case" key={caseItem.id}>
               <h4>
-                🏠 {caseItem.category}
+                {caseItem.category}
               </h4>
 
               <p>
-                👤 客戶：{caseItem.masked_client_name}
+                客戶：{caseItem.masked_client_name}
               </p>
 
               <p>
-                📍 {caseItem.city}
+                {caseItem.city}
               </p>
 
               <p>

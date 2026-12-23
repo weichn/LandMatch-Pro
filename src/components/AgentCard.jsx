@@ -130,7 +130,7 @@ function AgentCard({ filter, onClearFilter }) {
           <div className="agent-card" key={agent.id}>
             <h3>👨‍💼 {agent.display_name}</h3>
 
-            <p>📍 {agent.city || "未設定地區"}</p>
+            <p>{agent.city || "未設定地區"}</p>
 
             <p className="star">
               ⭐⭐⭐⭐⭐

@@ -90,7 +90,7 @@ function CoverageStatus() {
                 className={`coverage-city ${hasAgents ? "is-active" : "is-recruiting"}`}
                 key={city}
               >
-                <strong>📍 {city}</strong>
+                <strong>{city}</strong>
 
                 <span>
                   {hasAgents

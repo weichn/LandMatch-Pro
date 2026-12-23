@@ -180,15 +180,15 @@ const { error } = await supabase.rpc(functionName, {
         {requests.map((request) => (
           <div className="case" key={request.id}>
             <h4>
-              🏠 {request.caseInfo?.category || `案件 #${request.case_id}`}
+              {request.caseInfo?.category || `案件 #${request.case_id}`}
             </h4>
 
             <p>
-              👤 客戶：{request.caseInfo?.masked_client_name || "資料讀取中"}
+              客戶：{request.caseInfo?.masked_client_name || "資料讀取中"}
             </p>
 
             <p>
-              📍 地區：{request.caseInfo?.city || "未設定"}
+              地區：{request.caseInfo?.city || "未設定"}
             </p>
 
             <p>
@@ -250,7 +250,7 @@ const { error } = await supabase.rpc(functionName, {
             </p>
 
             <p>
-              📍 執業縣市：{application.city}
+              執業縣市：{application.city}
             </p>
 
             <p>
