@@ -974,3 +974,39 @@ body *::after {
   text-shadow: 0 1px 0 rgba(31, 51, 45, 0.2);
 }
 
+
+/* 民眾 / 地政士分開入口 */
+.auth-audience-tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.auth-audience-tabs .auth-tab {
+  min-width: 180px;
+  padding: 12px 18px;
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--moss);
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.auth-audience-tabs .auth-tab.active {
+  background: var(--moss);
+  color: #fffdf8;
+}
+.auth-note {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 14px;
+}
+@media (max-width: 640px) {
+  .auth-audience-tabs .auth-tab {
+    min-width: 0;
+    flex: 1 1 140px;
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+}

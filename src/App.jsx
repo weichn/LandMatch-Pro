@@ -26,6 +26,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [showAuth, setShowAuth] = useState(false);
 const [authMode, setAuthMode] = useState("login");
+  const [authAudience, setAuthAudience] = useState("client");
   const [searchFilter, setSearchFilter] = useState({ city: "", service: "" });
   const [searchResetKey, setSearchResetKey] = useState(0);
 
@@ -50,7 +51,7 @@ const [authMode, setAuthMode] = useState("login");
       setSession(currentSession);
 
       if (currentSession) {
-        getProfile(currentSession.user.id);
+        getProfile(currentSession.user);
       } else {
         setProfile(null);
         setLoading(false);
@@ -70,17 +71,17 @@ const [authMode, setAuthMode] = useState("login");
     setSession(currentSession);
 
     if (currentSession) {
-      await getProfile(currentSession.user.id);
+      await getProfile(currentSession.user);
     } else {
       setLoading(false);
     }
   }
 
-  async function getProfile(userId) {
+  async function getProfile(user) {
     const { data, error } = await supabase
       .from("profiles")
       .select("name, role, points")
-      .eq("id", userId)
+      .eq("id", user.id)
       .single();
 
     if (error) {
@@ -91,14 +92,44 @@ const [authMode, setAuthMode] = useState("login");
 
     setProfile(data);
     setLoading(false);
+    ensurePendingAgentApplication(user, data);
+  }
+
+  // 地政士註冊需先驗證 Email 時，登入後自動補送身份申請（只送一次）
+  async function ensurePendingAgentApplication(user, profileData) {
+    const meta = user?.user_metadata || {};
+    if (profileData?.role !== "client" || meta.intended_role !== "agent") return;
+    if (!meta.office_name || !meta.license_number || !meta.city) return;
+    const key = `landmatch_agent_application_sent_${user.id}`;
+    if (localStorage.getItem(key)) return;
+    const { data: existing } = await supabase
+      .from("agent_applications")
+      .select("id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (existing) {
+      localStorage.setItem(key, "true");
+      return;
+    }
+    const { error } = await supabase.from("agent_applications").insert([
+      {
+        user_id: user.id,
+        office_name: meta.office_name,
+        license_number: meta.license_number,
+        city: meta.city,
+        specialty: meta.specialty || "",
+      },
+    ]);
+    if (!error || error.code === "23505") localStorage.setItem(key, "true");
   }
 
   async function handleLogout() {
     await supabase.auth.signOut();
   }
 
-  function openAuth(mode) {
+  function openAuth(mode, audience = "client") {
   setAuthMode(mode);
+  setAuthAudience(audience);
   setShowAuth(true);
 
   setTimeout(() => {
@@ -145,7 +176,7 @@ const [authMode, setAuthMode] = useState("login");
         {loading && <p>帳號資料讀取中...</p>}
 
         {!loading && !session && showAuth && (
-  <AuthBox key={authMode} initialMode={authMode} />
+  <AuthBox key={`${authMode}-${authAudience}`} initialMode={authMode} initialAudience={authAudience} />
 )}
 
         {!loading && session && (
@@ -155,7 +186,7 @@ const [authMode, setAuthMode] = useState("login");
             </h2>
 
             <p>
-              目前身份：{profile?.role || "client"}
+              目前身份：{profile?.role === "agent" ? "地政士" : profile?.role === "admin" ? "管理員" : "民眾"}
             </p>
 
             {profile?.role === "agent" && (
