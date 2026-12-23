@@ -8,7 +8,7 @@ function Header({ onOpenAuth, isLoggedIn, onLogout }) {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
           <div>
-            <h1>🏠 地政媒合通</h1>
+            <h1>地政媒合通</h1>
             <p>LandMatch｜全台地政士媒合平台</p>
           </div>
         </button>

@@ -61,18 +61,18 @@ function PublicCasePool() {
               <span>案件 #{caseItem.id}</span>
             </div>
 
-            <h3>🏠 {caseItem.category}</h3>
+            <h3>{caseItem.category}</h3>
 
-            <p>👤 {caseItem.masked_client_name}</p>
+            <p>{caseItem.masked_client_name}</p>
 
-            <p>📍 {caseItem.city}</p>
+            <p>{caseItem.city}</p>
 
             <p className="case-pool-description">
               {caseItem.description}
             </p>
 
             <div className="case-pool-footer">
-              <span>🔒 聯繫方式將於媒合核准後提供</span>
+              <span>聯繫方式將於媒合核准後提供</span>
             </div>
           </article>
         ))}

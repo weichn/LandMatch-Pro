@@ -314,9 +314,9 @@ function MyChats({ role }) {
 
           return (
             <div className="case" key={conversation.id}>
-              <h4>🏠 {conversation.category}</h4>
+              <h4>{conversation.category}</h4>
 
-              <p>📍 {conversation.city}</p>
+              <p>{conversation.city}</p>
 
               <p>對話對象：{conversation.partnerName}</p>
 

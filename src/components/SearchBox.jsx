@@ -67,12 +67,12 @@ function SearchBox({ onSearch }) {
 
   return (
     <section className="search-box">
-      <h2>🔍 找到適合您的地政士</h2>
+      <h2>找到適合您的地政士</h2>
 
       <p>請選擇您的地區與需要協助的服務項目</p>
 
       <select value={city} onChange={(event) => setCity(event.target.value)}>
-        <option value="">📍 選擇縣市（全部）</option>
+        <option value="">選擇縣市（全部）</option>
 
         {cities.map((cityName) => (
           <option key={cityName}>{cityName}</option>
@@ -83,7 +83,7 @@ function SearchBox({ onSearch }) {
         value={service}
         onChange={(event) => setService(event.target.value)}
       >
-        <option value="">📄 選擇服務項目（全部）</option>
+        <option value="">選擇服務項目（全部）</option>
 
         {services.map((serviceName) => (
           <option key={serviceName}>{serviceName}</option>
@@ -91,7 +91,7 @@ function SearchBox({ onSearch }) {
       </select>
 
       <button type="button" onClick={handleSearch}>
-        🔍 開始搜尋
+        開始搜尋
       </button>
 
       {(city || service) && (
