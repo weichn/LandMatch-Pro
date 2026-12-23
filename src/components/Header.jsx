@@ -27,17 +27,17 @@ function Header({ onOpenAuth, isLoggedIn, onLogout }) {
               <button
                 type="button"
                 className="header-login-button"
-                onClick={() => onOpenAuth("login")}
+                onClick={() => onOpenAuth("login", "client")}
               >
-                登入
+                民眾登入／註冊
               </button>
 
               <button
                 type="button"
                 className="header-signup-button"
-                onClick={() => onOpenAuth("signup")}
+                onClick={() => onOpenAuth("login", "agent")}
               >
-                免費註冊
+                地政士登入／註冊
               </button>
             </>
           )}
